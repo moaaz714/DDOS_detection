@@ -1,0 +1,74 @@
+{
+  "192.168.50.6": {
+    "rate_pps": 10,
+    "capacity": 100,
+    "tokens_remaining": 100.0,
+    "fill_ratio": 1.0,
+    "passed": 0,
+    "dropped": 0
+  },
+  "192.168.50.8": {
+    "rate_pps": 100,
+    "capacity": 1000,
+    "tokens_remaining": 100.0,
+    "fill_ratio": 0.1,
+    "passed": 0,
+    "dropped": 0
+  },
+  "172.16.0.5": {
+    "rate_pps": 10,
+    "capacity": 100,
+    "tokens_remaining": 100.0,
+    "fill_ratio": 1.0,
+    "passed": 0,
+    "dropped": 0
+  },
+  "192.168.50.9": {
+    "rate_pps": 10,
+    "capacity": 100,
+    "tokens_remaining": 100.0,
+    "fill_ratio": 1.0,
+    "passed": 0,
+    "dropped": 0
+  },
+  "8.8.8.8": {
+    "rate_pps": 10,
+    "capacity": 100,
+    "tokens_remaining": 100.0,
+    "fill_ratio": 1.0,
+    "passed": 0,
+    "dropped": 0
+  },
+  "192.168.50.4": {
+    "rate_pps": 10,
+    "capacity": 100,
+    "tokens_remaining": 100.0,
+    "fill_ratio": 1.0,
+    "passed": 0,
+    "dropped": 0
+  },
+  "4.2.2.4": {
+    "rate_pps": 10,
+    "capacity": 100,
+    "tokens_remaining": 100.0,
+    "fill_ratio": 1.0,
+    "passed": 0,
+    "dropped": 0
+  },
+  "204.154.111.117": {
+    "rate_pps": 100,
+    "capacity": 1000,
+    "tokens_remaining": 1000.0,
+    "fill_ratio": 1.0,
+    "passed": 0,
+    "dropped": 0
+  },
+  "192.168.50.7": {
+    "rate_pps": 10,
+    "capacity": 100,
+    "tokens_remaining": 100.0,
+    "fill_ratio": 1.0,
+    "passed": 0,
+    "dropped": 0
+  }
+}

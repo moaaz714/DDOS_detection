@@ -1,0 +1,267 @@
+{
+    "baseline_used": "baseline_outputs\\baseline_metrics.json",
+    "detector": "hybrid_detection",
+    "composite_threshold": 2.5,
+    "z_threshold": 3.0,
+    "attack_gap_seconds": 5,
+    "adaptive_threshold_report": {
+        "adaptive_suspicious_threshold": 4.05,
+        "adaptive_attack_threshold": 7.8715,
+        "scores_seen": 1579,
+        "note": "Adaptive thresholds are reported for dashboard tuning only. The detector uses the fixed composite threshold by default."
+    },
+    "total_windows": 1579,
+    "benign_windows": 532,
+    "anomalous_windows": 1047,
+    "distinct_attack_events": 770,
+    "attack_type_breakdown": {
+        "Unknown_DDoS": 639,
+        "Volumetric_UDP": 300,
+        "Application_UDP_Lag": 108
+    },
+    "signal_trigger_counts": {
+        "avg_flow_bytes_per_sec": 1072,
+        "avg_flow_bytes_per_sec_above_p99": 1072,
+        "avg_flow_packets_per_sec": 1080,
+        "avg_flow_packets_per_sec_above_p99": 1080,
+        "source_ip_concentration": 1569,
+        "total_flow_bytes_per_sec": 60,
+        "total_flow_bytes_per_sec_above_p99": 74,
+        "protocol_distribution_shift": 675,
+        "destination_port_concentration": 1156,
+        "top_destination_ip_ratio": 112,
+        "top_destination_port_ratio": 130,
+        "top_source_ip_ratio": 112,
+        "traffic_asymmetry": 104,
+        "total_ack_flags": 3,
+        "total_flow_packets_per_sec": 3,
+        "total_flow_packets_per_sec_above_p99": 4
+    },
+    "top_anomalous_windows": [
+        {
+            "event_id": 230,
+            "time_window": "2018-11-03 18:34:55",
+            "composite_score": 22.4624,
+            "severity": "HIGH",
+            "attack_type": "Volumetric_UDP",
+            "confidence": "high",
+            "triggered_signals": "avg_flow_bytes_per_sec|avg_flow_bytes_per_sec_above_p99|avg_flow_packets_per_sec|avg_flow_packets_per_sec_above_p99|protocol_distribution_shift|source_ip_concentration",
+            "signal_details": "avg_flow_bytes_per_sec=observed:2.401e+08,z:77.43,threshold:3.0 || avg_flow_packets_per_sec=observed:1.762e+06,z:53.15,threshold:3.0 || avg_flow_bytes_per_sec_above_p99=observed:2.401e+08,p99_baseline:1.353e+07 || avg_flow_packets_per_sec_above_p99=observed:1.762e+06,p99_baseline:1.337e+05 || protocol_distribution_shift=udp_ratio:1.000,tcp_ratio:0.000 || source_ip_concentration=top_src_ip_ratio:0.625,threshold:0.3,top_ip:4.2.2.4",
+            "top_source_ip": "4.2.2.4",
+            "top_destination_port": "53",
+            "mitigation": "Rate-limit UDP to 10 Mbps per source IP.",
+            "firewall_rule": "iptables -A INPUT -p udp -s 4.2.2.4 -m hashlimit --hashlimit-above 10mb/s --hashlimit-mode srcip --hashlimit-name udp_flood -j DROP",
+            "safeguard": "Start with lenient UDP rate limiting, whitelist critical IPs, then gradually tighten."
+        },
+        {
+            "event_id": 266,
+            "time_window": "2018-11-03 18:42:51",
+            "composite_score": 21.8117,
+            "severity": "HIGH",
+            "attack_type": "Application_UDP_Lag",
+            "confidence": "high",
+            "triggered_signals": "avg_flow_bytes_per_sec|avg_flow_bytes_per_sec_above_p99|avg_flow_packets_per_sec|avg_flow_packets_per_sec_above_p99|destination_port_concentration|protocol_distribution_shift|source_ip_concentration|top_destination_ip_ratio|top_destination_port_ratio|top_source_ip_ratio|traffic_asymmetry",
+            "signal_details": "avg_flow_bytes_per_sec=observed:2.975e+08,z:96.11,threshold:3.0 || avg_flow_packets_per_sec=observed:6.453e+05,z:18.44,threshold:3.0 || top_source_ip_ratio=observed:1,z:3.12,threshold:3.0 || top_destination_ip_ratio=observed:1,z:3.78,threshold:3.0 || top_destination_port_ratio=observed:1,z:4.57,threshold:3.0 || avg_flow_bytes_per_sec_above_p99=observed:2.975e+08,p99_baseline:1.353e+07 || avg_flow_packets_per_sec_above_p99=observed:6.453e+05,p99_baseline:1.337e+05 || protocol_distribution_shift=udp_ratio:1.000,tcp_ratio:0.000 || traffic_asymmetry=fwd_bwd_asymmetry:1.000,threshold:0.85 || source_ip_concentration=top_src_ip_ratio:1.000,threshold:0.3,top_ip:172.16.0.5 || destination_port_concentration=top_dst_port_ratio:1.000,threshold:0.5,top_port:5060",
+            "top_source_ip": "172.16.0.5",
+            "top_destination_port": "5060",
+            "mitigation": "Rate-limit UDP on the targeted service port to 5 Mbps per source IP.",
+            "firewall_rule": "iptables -A INPUT -p udp --dport 5060 -s 172.16.0.5 -m hashlimit --hashlimit-above 5mb/s --hashlimit-mode srcip --hashlimit-name udp_lag -j DROP",
+            "safeguard": "Apply service-port limiting, whitelist legitimate service clients, then escalate."
+        },
+        {
+            "event_id": 69,
+            "time_window": "2018-11-03 18:04:30",
+            "composite_score": 21.736,
+            "severity": "HIGH",
+            "attack_type": "Application_UDP_Lag",
+            "confidence": "high",
+            "triggered_signals": "avg_flow_bytes_per_sec|avg_flow_bytes_per_sec_above_p99|avg_flow_packets_per_sec|avg_flow_packets_per_sec_above_p99|destination_port_concentration|protocol_distribution_shift|source_ip_concentration|top_destination_ip_ratio|top_destination_port_ratio|top_source_ip_ratio|traffic_asymmetry",
+            "signal_details": "avg_flow_bytes_per_sec=observed:2.962e+08,z:95.69,threshold:3.0 || avg_flow_packets_per_sec=observed:6.453e+05,z:18.44,threshold:3.0 || top_source_ip_ratio=observed:1,z:3.12,threshold:3.0 || top_destination_ip_ratio=observed:1,z:3.78,threshold:3.0 || top_destination_port_ratio=observed:1,z:4.57,threshold:3.0 || avg_flow_bytes_per_sec_above_p99=observed:2.962e+08,p99_baseline:1.353e+07 || avg_flow_packets_per_sec_above_p99=observed:6.453e+05,p99_baseline:1.337e+05 || protocol_distribution_shift=udp_ratio:1.000,tcp_ratio:0.000 || traffic_asymmetry=fwd_bwd_asymmetry:1.000,threshold:0.85 || source_ip_concentration=top_src_ip_ratio:1.000,threshold:0.3,top_ip:172.16.0.5 || destination_port_concentration=top_dst_port_ratio:1.000,threshold:0.5,top_port:5060",
+            "top_source_ip": "172.16.0.5",
+            "top_destination_port": "5060",
+            "mitigation": "Rate-limit UDP on the targeted service port to 5 Mbps per source IP.",
+            "firewall_rule": "iptables -A INPUT -p udp --dport 5060 -s 172.16.0.5 -m hashlimit --hashlimit-above 5mb/s --hashlimit-mode srcip --hashlimit-name udp_lag -j DROP",
+            "safeguard": "Apply service-port limiting, whitelist legitimate service clients, then escalate."
+        },
+        {
+            "event_id": 616,
+            "time_window": "2018-11-03 19:54:00",
+            "composite_score": 21.4333,
+            "severity": "HIGH",
+            "attack_type": "Application_UDP_Lag",
+            "confidence": "high",
+            "triggered_signals": "avg_flow_bytes_per_sec|avg_flow_bytes_per_sec_above_p99|avg_flow_packets_per_sec|avg_flow_packets_per_sec_above_p99|destination_port_concentration|protocol_distribution_shift|source_ip_concentration|top_destination_ip_ratio|top_destination_port_ratio|top_source_ip_ratio|traffic_asymmetry",
+            "signal_details": "avg_flow_bytes_per_sec=observed:2.91e+08,z:94.01,threshold:3.0 || avg_flow_packets_per_sec=observed:6.453e+05,z:18.44,threshold:3.0 || top_source_ip_ratio=observed:1,z:3.12,threshold:3.0 || top_destination_ip_ratio=observed:1,z:3.78,threshold:3.0 || top_destination_port_ratio=observed:1,z:4.57,threshold:3.0 || avg_flow_bytes_per_sec_above_p99=observed:2.91e+08,p99_baseline:1.353e+07 || avg_flow_packets_per_sec_above_p99=observed:6.453e+05,p99_baseline:1.337e+05 || protocol_distribution_shift=udp_ratio:1.000,tcp_ratio:0.000 || traffic_asymmetry=fwd_bwd_asymmetry:1.000,threshold:0.85 || source_ip_concentration=top_src_ip_ratio:1.000,threshold:0.3,top_ip:172.16.0.5 || destination_port_concentration=top_dst_port_ratio:1.000,threshold:0.5,top_port:5060",
+            "top_source_ip": "172.16.0.5",
+            "top_destination_port": "5060",
+            "mitigation": "Rate-limit UDP on the targeted service port to 5 Mbps per source IP.",
+            "firewall_rule": "iptables -A INPUT -p udp --dport 5060 -s 172.16.0.5 -m hashlimit --hashlimit-above 5mb/s --hashlimit-mode srcip --hashlimit-name udp_lag -j DROP",
+            "safeguard": "Apply service-port limiting, whitelist legitimate service clients, then escalate."
+        },
+        {
+            "event_id": 313,
+            "time_window": "2018-11-03 18:53:20",
+            "composite_score": 20.915,
+            "severity": "HIGH",
+            "attack_type": "Application_UDP_Lag",
+            "confidence": "high",
+            "triggered_signals": "avg_flow_bytes_per_sec|avg_flow_bytes_per_sec_above_p99|avg_flow_packets_per_sec|avg_flow_packets_per_sec_above_p99|destination_port_concentration|protocol_distribution_shift|source_ip_concentration",
+            "signal_details": "avg_flow_bytes_per_sec=observed:2.813e+08,z:90.86,threshold:3.0 || avg_flow_packets_per_sec=observed:8.226e+05,z:23.96,threshold:3.0 || avg_flow_bytes_per_sec_above_p99=observed:2.813e+08,p99_baseline:1.353e+07 || avg_flow_packets_per_sec_above_p99=observed:8.226e+05,p99_baseline:1.337e+05 || protocol_distribution_shift=udp_ratio:1.000,tcp_ratio:0.000 || source_ip_concentration=top_src_ip_ratio:0.500,threshold:0.3,top_ip:192.168.50.9 || destination_port_concentration=top_dst_port_ratio:0.500,threshold:0.5,top_port:67",
+            "top_source_ip": "192.168.50.9",
+            "top_destination_port": "67",
+            "mitigation": "Rate-limit UDP on the targeted service port to 5 Mbps per source IP.",
+            "firewall_rule": "iptables -A INPUT -p udp --dport 67 -s 192.168.50.9 -m hashlimit --hashlimit-above 5mb/s --hashlimit-mode srcip --hashlimit-name udp_lag -j DROP",
+            "safeguard": "Apply service-port limiting, whitelist legitimate service clients, then escalate."
+        },
+        {
+            "event_id": 37,
+            "time_window": "2018-11-03 17:58:04",
+            "composite_score": 17.5179,
+            "severity": "HIGH",
+            "attack_type": "Volumetric_UDP",
+            "confidence": "high",
+            "triggered_signals": "avg_flow_bytes_per_sec|avg_flow_bytes_per_sec_above_p99|avg_flow_packets_per_sec|avg_flow_packets_per_sec_above_p99|source_ip_concentration|total_flow_bytes_per_sec|total_flow_bytes_per_sec_above_p99|total_flow_packets_per_sec|total_flow_packets_per_sec_above_p99",
+            "signal_details": "avg_flow_bytes_per_sec=observed:1.561e+08,z:50.05,threshold:3.0 || total_flow_bytes_per_sec=observed:1.061e+10,z:11.50,threshold:3.0 || avg_flow_packets_per_sec=observed:1.442e+06,z:43.21,threshold:3.0 || total_flow_packets_per_sec=observed:9.808e+07,z:3.12,threshold:3.0 || avg_flow_bytes_per_sec_above_p99=observed:1.561e+08,p99_baseline:1.353e+07 || avg_flow_packets_per_sec_above_p99=observed:1.442e+06,p99_baseline:1.337e+05 || total_flow_bytes_per_sec_above_p99=observed:1.061e+10,p99_baseline:3.381e+09 || total_flow_packets_per_sec_above_p99=observed:9.808e+07,p99_baseline:8.624e+07 || source_ip_concentration=top_src_ip_ratio:0.500,threshold:0.3,top_ip:192.168.50.6",
+            "top_source_ip": "192.168.50.6",
+            "top_destination_port": "53",
+            "mitigation": "Rate-limit UDP to 10 Mbps per source IP.",
+            "firewall_rule": "iptables -A INPUT -p udp -s 192.168.50.6 -m hashlimit --hashlimit-above 10mb/s --hashlimit-mode srcip --hashlimit-name udp_flood -j DROP",
+            "safeguard": "Start with lenient UDP rate limiting, whitelist critical IPs, then gradually tighten."
+        },
+        {
+            "event_id": 51,
+            "time_window": "2018-11-03 18:01:35",
+            "composite_score": 17.0175,
+            "severity": "HIGH",
+            "attack_type": "Volumetric_UDP",
+            "confidence": "high",
+            "triggered_signals": "avg_flow_bytes_per_sec|avg_flow_bytes_per_sec_above_p99|avg_flow_packets_per_sec|avg_flow_packets_per_sec_above_p99|destination_port_concentration|protocol_distribution_shift|source_ip_concentration|top_destination_ip_ratio|top_destination_port_ratio|top_source_ip_ratio|traffic_asymmetry",
+            "signal_details": "avg_flow_bytes_per_sec=observed:2.27e+08,z:73.15,threshold:3.0 || avg_flow_packets_per_sec=observed:4.934e+05,z:13.73,threshold:3.0 || top_source_ip_ratio=observed:1,z:3.12,threshold:3.0 || top_destination_ip_ratio=observed:1,z:3.78,threshold:3.0 || top_destination_port_ratio=observed:1,z:4.57,threshold:3.0 || avg_flow_bytes_per_sec_above_p99=observed:2.27e+08,p99_baseline:1.353e+07 || avg_flow_packets_per_sec_above_p99=observed:4.934e+05,p99_baseline:1.337e+05 || protocol_distribution_shift=udp_ratio:1.000,tcp_ratio:0.000 || traffic_asymmetry=fwd_bwd_asymmetry:1.000,threshold:0.85 || source_ip_concentration=top_src_ip_ratio:1.000,threshold:0.3,top_ip:172.16.0.5 || destination_port_concentration=top_dst_port_ratio:1.000,threshold:0.5,top_port:5060",
+            "top_source_ip": "172.16.0.5",
+            "top_destination_port": "5060",
+            "mitigation": "Rate-limit UDP to 10 Mbps per source IP.",
+            "firewall_rule": "iptables -A INPUT -p udp -s 172.16.0.5 -m hashlimit --hashlimit-above 10mb/s --hashlimit-mode srcip --hashlimit-name udp_flood -j DROP",
+            "safeguard": "Start with lenient UDP rate limiting, whitelist critical IPs, then gradually tighten."
+        },
+        {
+            "event_id": 520,
+            "time_window": "2018-11-03 19:32:50",
+            "composite_score": 16.4252,
+            "severity": "HIGH",
+            "attack_type": "Application_UDP_Lag",
+            "confidence": "high",
+            "triggered_signals": "avg_flow_bytes_per_sec|avg_flow_bytes_per_sec_above_p99|avg_flow_packets_per_sec|avg_flow_packets_per_sec_above_p99|destination_port_concentration|protocol_distribution_shift|source_ip_concentration",
+            "signal_details": "avg_flow_bytes_per_sec=observed:1.967e+08,z:63.27,threshold:3.0 || avg_flow_packets_per_sec=observed:9.321e+05,z:27.36,threshold:3.0 || avg_flow_bytes_per_sec_above_p99=observed:1.967e+08,p99_baseline:1.353e+07 || avg_flow_packets_per_sec_above_p99=observed:9.321e+05,p99_baseline:1.337e+05 || protocol_distribution_shift=udp_ratio:1.000,tcp_ratio:0.000 || source_ip_concentration=top_src_ip_ratio:0.500,threshold:0.3,top_ip:192.168.50.8 || destination_port_concentration=top_dst_port_ratio:0.500,threshold:0.5,top_port:53",
+            "top_source_ip": "192.168.50.8",
+            "top_destination_port": "53",
+            "mitigation": "Rate-limit UDP on the targeted service port to 5 Mbps per source IP.",
+            "firewall_rule": "iptables -A INPUT -p udp --dport 53 -s 192.168.50.8 -m hashlimit --hashlimit-above 5mb/s --hashlimit-mode srcip --hashlimit-name udp_lag -j DROP",
+            "safeguard": "Apply service-port limiting, whitelist legitimate service clients, then escalate."
+        },
+        {
+            "event_id": 527,
+            "time_window": "2018-11-03 19:33:58",
+            "composite_score": 15.041,
+            "severity": "HIGH",
+            "attack_type": "Application_UDP_Lag",
+            "confidence": "high",
+            "triggered_signals": "avg_flow_bytes_per_sec|avg_flow_bytes_per_sec_above_p99|avg_flow_packets_per_sec|avg_flow_packets_per_sec_above_p99|destination_port_concentration|protocol_distribution_shift|source_ip_concentration",
+            "signal_details": "avg_flow_bytes_per_sec=observed:1.774e+08,z:56.99,threshold:3.0 || avg_flow_packets_per_sec=observed:8.738e+05,z:25.55,threshold:3.0 || avg_flow_bytes_per_sec_above_p99=observed:1.774e+08,p99_baseline:1.353e+07 || avg_flow_packets_per_sec_above_p99=observed:8.738e+05,p99_baseline:1.337e+05 || protocol_distribution_shift=udp_ratio:1.000,tcp_ratio:0.000 || source_ip_concentration=top_src_ip_ratio:0.500,threshold:0.3,top_ip:192.168.50.8 || destination_port_concentration=top_dst_port_ratio:0.500,threshold:0.5,top_port:53",
+            "top_source_ip": "192.168.50.8",
+            "top_destination_port": "53",
+            "mitigation": "Rate-limit UDP on the targeted service port to 5 Mbps per source IP.",
+            "firewall_rule": "iptables -A INPUT -p udp --dport 53 -s 192.168.50.8 -m hashlimit --hashlimit-above 5mb/s --hashlimit-mode srcip --hashlimit-name udp_lag -j DROP",
+            "safeguard": "Apply service-port limiting, whitelist legitimate service clients, then escalate."
+        },
+        {
+            "event_id": 519,
+            "time_window": "2018-11-03 19:32:49",
+            "composite_score": 14.2615,
+            "severity": "HIGH",
+            "attack_type": "Volumetric_UDP",
+            "confidence": "high",
+            "triggered_signals": "avg_flow_bytes_per_sec|avg_flow_bytes_per_sec_above_p99|avg_flow_packets_per_sec|avg_flow_packets_per_sec_above_p99|protocol_distribution_shift|source_ip_concentration",
+            "signal_details": "avg_flow_bytes_per_sec=observed:1.691e+08,z:54.28,threshold:3.0 || avg_flow_packets_per_sec=observed:8.747e+05,z:25.57,threshold:3.0 || avg_flow_bytes_per_sec_above_p99=observed:1.691e+08,p99_baseline:1.353e+07 || avg_flow_packets_per_sec_above_p99=observed:8.747e+05,p99_baseline:1.337e+05 || protocol_distribution_shift=udp_ratio:1.000,tcp_ratio:0.000 || source_ip_concentration=top_src_ip_ratio:0.400,threshold:0.3,top_ip:192.168.50.6",
+            "top_source_ip": "192.168.50.6",
+            "top_destination_port": "53",
+            "mitigation": "Rate-limit UDP to 10 Mbps per source IP.",
+            "firewall_rule": "iptables -A INPUT -p udp -s 192.168.50.6 -m hashlimit --hashlimit-above 10mb/s --hashlimit-mode srcip --hashlimit-name udp_flood -j DROP",
+            "safeguard": "Start with lenient UDP rate limiting, whitelist critical IPs, then gradually tighten."
+        }
+    ],
+    "signal_weights": {
+        "avg_flow_bytes_per_sec": 0.18,
+        "total_flow_bytes_per_sec": 0.12,
+        "avg_flow_packets_per_sec": 0.14,
+        "total_flow_packets_per_sec": 0.05,
+        "udp_flow_count": 0.06,
+        "tcp_flow_count": 0.04,
+        "udp_ratio": 0.06,
+        "tcp_ratio": 0.04,
+        "proto_entropy_inverse": 0.04,
+        "total_syn_flags": 0.04,
+        "total_ack_flags": 0.04,
+        "top_source_ip_ratio": 0.08,
+        "top_destination_ip_ratio": 0.04,
+        "top_destination_port_ratio": 0.05,
+        "ip_entropy_inverse": 0.04,
+        "port_entropy_inverse": 0.04
+    },
+    "attack_rules": {
+        "Protocol_SYN": {
+            "avg_flow_packets_per_sec": "gt 200000",
+            "tcp_flow_count": "gt 0",
+            "avg_flow_bytes_per_sec": "lt 500000"
+        },
+        "Application_UDP_Lag": {
+            "avg_flow_bytes_per_sec": "gt 50000000",
+            "udp_flow_count": "gt 0",
+            "avg_flow_packets_per_sec": "gt 500000",
+            "total_bwd_packets": "lt 10"
+        },
+        "Volumetric_UDP": {
+            "avg_flow_bytes_per_sec": "gt 50000000",
+            "udp_flow_count": "gt 0"
+        }
+    },
+    "mitigation_recommendations": {
+        "Volumetric_UDP": {
+            "rate_limit": "Rate-limit UDP to 10 Mbps per source IP.",
+            "firewall": "iptables -A INPUT -p udp -s {top_source_ip} -m hashlimit --hashlimit-above 10mb/s --hashlimit-mode srcip --hashlimit-name udp_flood -j DROP",
+            "safeguard": "Start with lenient UDP rate limiting, whitelist critical IPs, then gradually tighten.",
+            "description": "Volumetric UDP flood: bandwidth saturation caused by extreme UDP traffic volume."
+        },
+        "Protocol_SYN": {
+            "rate_limit": "Enable SYN cookies and limit new TCP connections to 100/s per source IP.",
+            "firewall": "iptables -A INPUT -p tcp --syn -s {top_source_ip} -m hashlimit --hashlimit-above 100/s --hashlimit-mode srcip --hashlimit-name syn_flood -j DROP",
+            "safeguard": "Apply SYN-specific limits first instead of blocking all TCP traffic.",
+            "description": "SYN/protocol flood: abnormal TCP packet pattern attempting to exhaust connection state."
+        },
+        "Application_UDP_Lag": {
+            "rate_limit": "Rate-limit UDP on the targeted service port to 5 Mbps per source IP.",
+            "firewall": "iptables -A INPUT -p udp --dport {top_destination_port} -s {top_source_ip} -m hashlimit --hashlimit-above 5mb/s --hashlimit-mode srcip --hashlimit-name udp_lag -j DROP",
+            "safeguard": "Apply service-port limiting, whitelist legitimate service clients, then escalate.",
+            "description": "Application-layer UDP-lag flood: high request rate aimed at a specific UDP service."
+        },
+        "Unknown_DDoS": {
+            "rate_limit": "Apply conservative generic ingress rate limiting.",
+            "firewall": "iptables -A INPUT -s {top_source_ip} -m hashlimit --hashlimit-above 50mb/s --hashlimit-name ddos_generic -j DROP",
+            "safeguard": "Use temporary lenient limits and monitor false positives before blocking.",
+            "description": "Anomalous traffic that does not match a known attack signature."
+        },
+        "BENIGN": {
+            "rate_limit": "No mitigation required.",
+            "firewall": "",
+            "safeguard": "Continue monitoring.",
+            "description": "Traffic matches baseline behavior."
+        }
+    },
+    "notes": [
+        "Main anomaly decision uses fixed composite threshold for stable TA explanation.",
+        "Adaptive thresholds are reported for dashboard tuning, not the default decision boundary.",
+        "Entropy and concentration signals strengthen protocol/IP/port anomaly detection.",
+        "Alerts are de-duplicated: consecutive same-type windows are collapsed to one event.",
+        "attack_event_id distinguishes separate attacks even of the same type.",
+        "top_source_ip and top_destination_port are real values from traffic, not placeholders."
+    ]
+}
